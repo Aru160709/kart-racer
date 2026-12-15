@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><title>Kart Racer</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<link rel="stylesheet" href="style.css"></head><body>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="style.css?v=4"></head><body>
 <canvas id="g"></canvas>
 <div class="h" id="pos"></div><div class="h" id="lap"></div><div class="h" id="lb"></div><div class="h" id="time"></div>
 <canvas class="h" id="mini" width="150" height="150"></canvas><canvas class="h" id="gauge" width="170" height="170"></canvas><div class="h" id="big"></div>
@@ -12,9 +12,10 @@
   <button id="startBtn">MULAI</button>
   <p class="keys">W/S gas-rem · A/D setir · SPASI drift · R ulang<br>HP: pakai tombol di layar</p>
 </div></div>
-<button class="b" data-k="KeyA" style="left:12px;bottom:28px">◀</button><button class="b" data-k="KeyD" style="left:92px;bottom:28px">▶</button>
-<button class="b" data-k="KeyW" style="right:12px;bottom:200px;font-size:15px">GAS</button><button class="b" data-k="KeyS" style="right:92px;bottom:200px;font-size:13px">REM</button>
-<button class="b" data-k="Space" style="right:12px;bottom:120px;font-size:15px">DRIFT</button>
+<button class="b" data-k="KeyA">◀</button><button class="b" data-k="KeyD">▶</button>
+<button class="b" data-k="KeyW">GAS</button><button class="b" data-k="KeyS">REM</button>
+<button class="b" data-k="Space">DRIFT</button>
+<div class="h" id="rotate"><div>📱<br>Putar HP ke mode landscape<br>untuk bermain</div></div>
 <button class="h" id="pauseBtn" title="Menu (Esc)">❚❚</button>
 <div class="h" id="pause"><div>
   <h1>⏸ JEDA</h1>
@@ -24,7 +25,7 @@
   <p class="keys">Tekan Esc untuk lanjut</p>
 </div></div>
 <script src="lib/three.min.js"></script>
-<script src="js/config.js"></script>
-<script src="js/scene.js"></script>
-<script src="js/karts.js"></script>
-<script src="js/main.js"></script></body></html>
+<script src="js/config.js?v=4"></script>
+<script src="js/scene.js?v=4"></script>
+<script src="js/karts.js?v=4"></script>
+<script src="js/main.js?v=4"></script></body></html>

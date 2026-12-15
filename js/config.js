@@ -1,6 +1,7 @@
 // pengaturan game + fungsi bantu kecil. Ubah angka di sini untuk mengatur rasa berkendara.
 
 const LAPS = 3;
+const IS_TOUCH_DEVICE = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
 // sirkuit
 const TRACK_SAMPLES = 500;      // jumlah titik di garis tengah sirkuit

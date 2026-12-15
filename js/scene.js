@@ -1,7 +1,7 @@
 // dunia 3D: renderer, langit, sirkuit, pohon, bekas ban, dan partikel.
 
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('g'), antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, IS_TOUCH_DEVICE ? 1.5 : 2));   // HP: lebih ringan
 renderer.shadowMap.enabled = true;
 
 const scene = new THREE.Scene();
@@ -10,7 +10,8 @@ const camera = new THREE.PerspectiveCamera(70, 1, 0.5, 900);
 
 const sun = new THREE.DirectionalLight(0xfff0d8, 1.05);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+const shadowSize = IS_TOUCH_DEVICE ? 1024 : 2048;
+sun.shadow.mapSize.set(shadowSize, shadowSize);
 Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, far: 300 });
 scene.add(new THREE.HemisphereLight(0xdde8f0, 0x3a5530, 0.65), sun, sun.target);
 

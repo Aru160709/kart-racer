@@ -36,11 +36,18 @@ addEventListener('keydown', (e) => {
 addEventListener('keyup', (e) => { keys[e.code] = false; });
 addEventListener('pointerdown', resumeAudio);
 
-if ('ontouchstart' in window || navigator.maxTouchPoints > 0) document.body.classList.add('touch');
+if (IS_TOUCH_DEVICE) document.body.classList.add('touch');
+addEventListener('contextmenu', (e) => e.preventDefault());     // tahan lama tombol tidak membuka menu browser
 document.querySelectorAll('.b').forEach((button) => {     // tombol sentuh di layar
   const code = button.dataset.k;
-  button.addEventListener('pointerdown', (e) => { e.preventDefault(); keys[code] = true; });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach((type) => button.addEventListener(type, () => { keys[code] = false; }));
+  const release = () => { keys[code] = false; button.classList.remove('on'); };
+  button.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    keys[code] = true;
+    button.classList.add('on');
+    try { button.setPointerCapture(e.pointerId); } catch (err) { /* abaikan */ }   // jari bergeser sedikit tidak melepas tombol
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((type) => button.addEventListener(type, release));
 });
 
 // ---------- suara mesin (ada perpindahan gigi) ----------
