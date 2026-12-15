@@ -37,9 +37,11 @@ addEventListener('keyup', (e) => { keys[e.code] = false; });
 addEventListener('pointerdown', resumeAudio);
 
 if (IS_TOUCH_DEVICE) document.body.classList.add('touch');
-addEventListener('contextmenu', (e) => e.preventDefault());     // tahan lama tombol tidak membuka menu browser
+addEventListener('contextmenu', (e) => e.preventDefault());
+addEventListener('selectstart', (e) => e.preventDefault());       // iOS: cegah blok teks saat tekan lama     // tahan lama tombol tidak membuka menu browser
 document.querySelectorAll('.b').forEach((button) => {     // tombol sentuh di layar
   const code = button.dataset.k;
+  button.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
   const release = () => { keys[code] = false; button.classList.remove('on'); };
   button.addEventListener('pointerdown', (e) => {
     e.preventDefault();
@@ -289,7 +291,8 @@ function updateCamera(dt) {
   camera.position.x += (Math.random() - 0.5) * shake;
   camera.position.y += (Math.random() - 0.5) * shake;
 
-  camera.fov = lerp(camera.fov, 68 + speed * 0.8 + (player.boostTime > 0 ? 10 : 0), Math.min(1, 4 * dt));
+  const baseFov = camera.aspect < 1 ? 86 : 68;      // layar tegak (HP) butuh sudut pandang lebih lebar
+  camera.fov = lerp(camera.fov, baseFov + speed * 0.8 + (player.boostTime > 0 ? 10 : 0), Math.min(1, 4 * dt));
   camera.updateProjectionMatrix();
   updateWorld(player.x, player.z);
 }

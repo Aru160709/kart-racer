@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><title>Kart Racer</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
-<link rel="stylesheet" href="style.css?v=4"></head><body>
+<link rel="stylesheet" href="style.css?v=5"></head><body>
 <canvas id="g"></canvas>
 <div class="h" id="pos"></div><div class="h" id="lap"></div><div class="h" id="lb"></div><div class="h" id="time"></div>
 <canvas class="h" id="mini" width="150" height="150"></canvas><canvas class="h" id="gauge" width="170" height="170"></canvas><div class="h" id="big"></div>
@@ -11,11 +11,11 @@
   <p>3 lap melawan 5 pembalap.<br>Drift sambil belok, lepas untuk dapat boost!</p>
   <button id="startBtn">MULAI</button>
   <p class="keys">W/S gas-rem · A/D setir · SPASI drift · R ulang<br>HP: pakai tombol di layar</p>
+  <p class="keys">versi 5</p>
 </div></div>
-<button class="b" data-k="KeyA">◀</button><button class="b" data-k="KeyD">▶</button>
-<button class="b" data-k="KeyW">GAS</button><button class="b" data-k="KeyS">REM</button>
-<button class="b" data-k="Space">DRIFT</button>
-<div class="h" id="rotate"><div>📱<br>Putar HP ke mode landscape<br>untuk bermain</div></div>
+<button class="b" data-k="KeyA" data-label="◀"></button><button class="b" data-k="KeyD" data-label="▶"></button>
+<button class="b" data-k="KeyW" data-label="GAS"></button><button class="b" data-k="KeyS" data-label="REM"></button>
+<button class="b" data-k="Space" data-label="DRIFT"></button>
 <button class="h" id="pauseBtn" title="Menu (Esc)">❚❚</button>
 <div class="h" id="pause"><div>
   <h1>⏸ JEDA</h1>
@@ -25,7 +25,7 @@
   <p class="keys">Tekan Esc untuk lanjut</p>
 </div></div>
 <script src="lib/three.min.js"></script>
-<script src="js/config.js?v=4"></script>
-<script src="js/scene.js?v=4"></script>
-<script src="js/karts.js?v=4"></script>
-<script src="js/main.js?v=4"></script></body></html>
+<script src="js/config.js?v=5"></script>
+<script src="js/scene.js?v=5"></script>
+<script src="js/karts.js?v=5"></script>
+<script src="js/main.js?v=5"></script></body></html>
