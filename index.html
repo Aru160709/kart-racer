@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Kart Racer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="g"></canvas>
+<div class="h" id="pos"></div><div class="h" id="lap"></div><div class="h" id="lb"></div><div class="h" id="time"></div>
+<canvas class="h" id="mini" width="150" height="150"></canvas><canvas class="h" id="gauge" width="170" height="170"></canvas><div class="h" id="big"></div>
+<div class="h" id="end"><div id="endt"></div></div>
+<div class="h" id="menu"><div>
+  <h1>🏁 KART RACER</h1>
+  <p>3 lap melawan 5 pembalap.<br>Drift sambil belok, lepas untuk dapat boost!</p>
+  <button id="startBtn">MULAI</button>
+  <p class="keys">W/S gas-rem · A/D setir · SPASI drift · R ulang<br>HP: pakai tombol di layar</p>
+</div></div>
+<button class="b" data-k="KeyA" style="left:12px;bottom:28px">◀</button><button class="b" data-k="KeyD" style="left:92px;bottom:28px">▶</button>
+<button class="b" data-k="KeyW" style="right:12px;bottom:200px;font-size:15px">GAS</button><button class="b" data-k="KeyS" style="right:92px;bottom:200px;font-size:13px">REM</button>
+<button class="b" data-k="Space" style="right:12px;bottom:120px;font-size:15px">DRIFT</button>
+<button class="h" id="pauseBtn" title="Menu (Esc)">❚❚</button>
+<div class="h" id="pause"><div>
+  <h1>⏸ JEDA</h1>
+  <button class="mbtn main" id="resumeBtn">LANJUTKAN</button>
+  <button class="mbtn" id="restartBtn">ULANGI BALAPAN</button>
+  <button class="mbtn" id="menuBtn">KEMBALI KE MENU</button>
+  <p class="keys">Tekan Esc untuk lanjut</p>
+</div></div>
+<script src="lib/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/karts.js"></script>
+<script src="js/main.js"></script></body></html>
