@@ -1,12 +1,16 @@
+// alur game: input, suara, HUD, balapan (hitung mundur -> balapan -> selesai), dan game loop.
+
 const racers = createRacers();
 const player = racers.find((racer) => racer.isPlayer);
 const trackLength = track.points.length;
 
 const race = { phase: 'menu', countdown: 3, shownNumber: null, time: 0, lap: 1 };
-let cameraHeading = player.heading;    
+let cameraHeading = player.heading;     // arah kamera, sedikit tertinggal dari arah kart
+let skidTimer = 0;
 let bannerTimer;
 let paused = false;
 
+// ---------- input ----------
 const keys = {};
 
 function pressed() {
@@ -34,8 +38,8 @@ addEventListener('pointerdown', resumeAudio);
 
 if (IS_TOUCH_DEVICE) document.body.classList.add('touch');
 addEventListener('contextmenu', (e) => e.preventDefault());
-addEventListener('selectstart', (e) => e.preventDefault());      
-document.querySelectorAll('.b').forEach((button) => {    
+addEventListener('selectstart', (e) => e.preventDefault());       // iOS: cegah blok teks saat tekan lama     // tahan lama tombol tidak membuka menu browser
+document.querySelectorAll('.b').forEach((button) => {     // tombol sentuh di layar
   const code = button.dataset.k;
   button.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
   const release = () => { keys[code] = false; button.classList.remove('on'); };
